@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: imdb-pg
+    environment:
+      POSTGRES_USER: ${PGUSER:-aluno}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-senha123}
+      POSTGRES_DB: ${PGDATABASE:-imdb}
+    ports:
+      - "${PGPORT:-5433}:5432"
+    volumes:
+      - ./db/tabelas.sql:/docker-entrypoint-initdb.d/01_tabelas.sql:ro
+      - ./db/consultas.sql:/docker-entrypoint-initdb.d/02_consultas.sql:ro
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
